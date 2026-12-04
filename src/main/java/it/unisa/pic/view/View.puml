@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam packageStyle folder
+
+package "it.unisa.pic.view" {
+    class MainFrame {
+        - controller: MainController
+        - aulePanel: AulePanel
+        - docentiPanel: DocentiPanel
+        - prenotazioniPanel: PrenotazioniPanel
+        - disponibilitaPanel: DisponibilitaPanel
+        + MainFrame(controller: MainController)
+        + aggiornaTutteLeViste(): void
+        + mostraErrore(messaggio: String): void
+        + mostraConferma(messaggio: String): boolean
+    }
+
+    class AulePanel {
+        - controller: MainController
+        + AulePanel(controller: MainController)
+        + aggiornaTabella(): void
+    }
+
+    class DocentiPanel {
+        - controller: MainController
+        + DocentiPanel(controller: MainController)
+        + aggiornaTabella(): void
+    }
+
+    class PrenotazioniPanel {
+        - controller: MainController
+        + PrenotazioniPanel(controller: MainController)
+        + aggiornaTabella(): void
+    }
+
+    class DisponibilitaPanel {
+        - controller: MainController
+        + DisponibilitaPanel(controller: MainController)
+        + aggiornaTabella(): void
+    }
+
+    MainFrame "1" o-- "1" AulePanel
+    MainFrame "1" o-- "1" DocentiPanel
+    MainFrame "1" o-- "1" PrenotazioniPanel
+    MainFrame "1" o-- "1" DisponibilitaPanel
+}
+@enduml

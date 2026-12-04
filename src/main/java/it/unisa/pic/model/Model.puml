@@ -1,0 +1,82 @@
+@startuml
+left to right direction
+skinparam packageStyle folder
+
+package "it.unisa.pic.model" {
+    class Archivio {
+        - aule: Map<String, Aula>
+        - docenti: Map<String, Docente>
+        - prenotazioni: List<Prenotazione>
+        + Archivio()
+        + aggiungiAula(aula: Aula): void
+        + modificaAula(codice: String, nome: String, edificio: String, piano: String, capienza: int): void
+        + rimuoviAula(codice: String): int
+        + getTutteAule(): List<Aula>
+        + cercaAule(query: String, capienzaMin: Integer): List<Aula>
+        + aggiungiDocente(docente: Docente): void
+        + modificaDocente(email: String, nome: String, cognome: String): void
+        + rimuoviDocente(email: String): int
+        + getTuttiDocenti(): List<Docente>
+        + cercaDocenti(query: String): List<Docente>
+        + cercaAuleDisponibili(data: LocalDate, inizio: LocalTime, fine: LocalTime): List<Aula>
+        + verificaSovrapposizioni(aula: Aula, docente: Docente, data: LocalDate, inizio: LocalTime, fine: LocalTime): void
+        + aggiungiPrenotazioneSingola(prenotazione: Prenotazione): void
+        + aggiungiPrenotazioneRicorrente(aula: Aula, docente: Docente, tipo: TipoAttivita, denom: String, dataInizio: LocalDate, dataFine: LocalDate, inizio: LocalTime, fine: LocalTime ): List<Prenotazione>
+        + getPrenotazioniFiltrate(codiceAula: String, emailDocente: String): List<Prenotazione>
+        + rimuoviPrenotazioneSingola(id: String): boolean
+        + rimuoviSerieFutura(serieId: String, daData: LocalDate): int
+    }
+
+    class Aula {
+        - codice: String
+        - nome: String
+        - edificio: String
+        - piano: String
+        - capienza: int
+        + Aula(codice: String, nome: String, edificio: String, piano: String, capienza: int)
+        + equals(o: Object): boolean
+        + hashCode(): int
+    }
+
+    class Docente {
+        - email: String
+        - nome: String
+        - cognome: String
+        + Docente(email: String, nome: String, cognome: String)
+        + compareTo(altro: Docente): int
+        + equals(o: Object): boolean
+        + hashCode(): int
+    }
+
+    class Prenotazione {
+        - id: String
+        - aula: Aula
+        - docente: Docente
+        - tipo: TipoAttivita
+        - denominazione: String
+        - data: LocalDate
+        - oraInizio: LocalTime
+        - oraFine: LocalTime
+        - serieId: String
+        + Prenotazione(id: String, aula: Aula, docente: Docente, tipo: TipoAttivita, ...)
+        + isRicorrente(): boolean
+        + siSovrappone(data: LocalDate, inizio: LocalTime, fine: LocalTime): boolean
+        + compareTo(altra: Prenotazione): int
+    }
+
+    enum TipoAttivita {
+        LEZIONE
+        ESAME
+        SEMINARIO
+        RICEVIMENTO
+        ALTRO
+    }
+
+    Archivio "1" o-- "0..*" Aula : aule
+    Archivio "1" o-- "0..*" Docente : docenti
+    Archivio "1" o-- "0..*" Prenotazione : prenotazioni
+    Prenotazione --> "1" Aula : aula
+    Prenotazione --> "1" Docente : docente
+    Prenotazione --> "1" TipoAttivita : tipo
+}
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+skinparam packageStyle folder
+
+package "it.unisa.pic.controller" {
+    class MainController {
+        - archivio: Archivio
+        - persistence: ArchivioPersistence
+        - percorsoFile: Path
+        + MainController(archivio: Archivio, persistence: ArchivioPersistence, percorso: Path)
+        + caricaArchivio(percorso: Path): void
+        + salvaArchivio(): void
+        + salvaArchivioConNome(percorso: Path): void
+        + inserisciAula(codice: String, nome: String, edificio: String, piano: String, capienza: int): void
+        + modificaAula(codice: String, nome: String, edificio: String, piano: String, capienza: int): void
+        + cancellaAula(codice: String): int
+        + cercaAule(query: String, capienzaMin: Integer): List<Aula>
+        + inserisciDocente(email: String, nome: String, cognome: String): void
+        + modificaDocente(email: String, nome: String, cognome: String): void
+        + cancellaDocente(email: String): int
+        + cercaDocenti(query: String): List<Docente>
+        + cercaAuleDisponibili(data: LocalDate, inizio: LocalTime, fine: LocalTime): List<Aula>
+        + inserisciPrenotazioneSingola(aula: Aula, docente: Docente, tipo: TipoAttivita, denom: String, data: LocalDate, inizio: LocalTime, fine: LocalTime): void
+        + inserisciPrenotazioneRicorrente(aula: Aula, docente: Docente, tipo: TipoAttivita, denom: String, dataInizio: LocalDate, dataFine: LocalDate, inizio: LocalTime, fine: LocalTime): int
+        + getPrenotazioniFiltrate(codiceAula: String, emailDocente: String): List<Prenotazione>
+        + cancellaPrenotazioneSingola(id: String): boolean
+        + cancellaSerieFutura(serieId: String, daData: LocalDate): int
+    }
+}
+@enduml

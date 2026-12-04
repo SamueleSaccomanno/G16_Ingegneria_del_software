@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam packageStyle folder
+
+package "it.unisa.pic.persistence" {
+    interface ArchivioPersistence {
+        + salva(archivio: Archivio, percorso: Path): void
+        + carica(percorso: Path): Archivio
+    }
+
+    class FileArchivioPersistence {
+        + salva(archivio: Archivio, percorso: Path): void
+        + carica(percorso: Path): Archivio
+    }
+
+    FileArchivioPersistence ..|> ArchivioPersistence
+}
+@enduml
