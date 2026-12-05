@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['getaula_0',['getAula',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#a758bd55a2fed6e1264fec5e4df19156d',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getcapienza_1',['getCapienza',['../classit_1_1unisa_1_1pic_1_1model_1_1_aula.html#aeeac1e3db6803acfe6eaeab7cb7d998b',1,'it::unisa::pic::model::Aula']]],
+  ['getcodice_2',['getCodice',['../classit_1_1unisa_1_1pic_1_1model_1_1_aula.html#a0fd38ac2c1ba0908f1802c0fa0485fea',1,'it::unisa::pic::model::Aula']]],
+  ['getcognome_3',['getCognome',['../classit_1_1unisa_1_1pic_1_1model_1_1_docente.html#a1736433c036d17ec6dc8e6490d7ce582',1,'it::unisa::pic::model::Docente']]],
+  ['getdata_4',['getData',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#a0a703c569dbb6d9f4fe8c4e31e00f6f8',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getdenominazione_5',['getDenominazione',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#aa95843ba2fee9eafe501505f4d6ae33e',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getdocente_6',['getDocente',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#aed48eea7ff3ef7e6fd67b22b65bf7029',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getedificio_7',['getEdificio',['../classit_1_1unisa_1_1pic_1_1model_1_1_aula.html#a18d618f92dca20a529085592d6047294',1,'it::unisa::pic::model::Aula']]],
+  ['getemail_8',['getEmail',['../classit_1_1unisa_1_1pic_1_1model_1_1_docente.html#a84ea02e835dec683842ce7e6eb9a50c1',1,'it::unisa::pic::model::Docente']]],
+  ['getid_9',['getId',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#a3654038ed8619b66b301be8b915c234b',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getnome_10',['getNome',['../classit_1_1unisa_1_1pic_1_1model_1_1_aula.html#a1391e937931245a5c8512b66d37532dd',1,'it.unisa.pic.model.Aula.getNome()'],['../classit_1_1unisa_1_1pic_1_1model_1_1_docente.html#a9280a54d391ce4aec54feaea92b5d0e9',1,'it.unisa.pic.model.Docente.getNome()']]],
+  ['getorafine_11',['getOraFine',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#a79586fdc4b1e72d997f15fa8fd7b1773',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getorainizio_12',['getOraInizio',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#a247f1903b6c0c40e8a78a0087014ffd1',1,'it::unisa::pic::model::Prenotazione']]],
+  ['getpiano_13',['getPiano',['../classit_1_1unisa_1_1pic_1_1model_1_1_aula.html#a34b2b3a5a10af73f48f9694ed51fb4b4',1,'it::unisa::pic::model::Aula']]],
+  ['getprenotazionifiltrate_14',['getPrenotazioniFiltrate',['../classit_1_1unisa_1_1pic_1_1controller_1_1_main_controller.html#a0a71ee7faa1b948f7764a624e2e10e88',1,'it.unisa.pic.controller.MainController.getPrenotazioniFiltrate()'],['../classit_1_1unisa_1_1pic_1_1model_1_1_archivio.html#a9da6a8058dd51d267cde8ac081c93eca',1,'it.unisa.pic.model.Archivio.getPrenotazioniFiltrate()']]],
+  ['getserieid_15',['getSerieId',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#aa9cb9e5597f2a8573552709dab45d5db',1,'it::unisa::pic::model::Prenotazione']]],
+  ['gettipo_16',['getTipo',['../classit_1_1unisa_1_1pic_1_1model_1_1_prenotazione.html#aadee1b1c4d5d219cd9aabffb499d42f5',1,'it::unisa::pic::model::Prenotazione']]],
+  ['gettutteaule_17',['getTutteAule',['../classit_1_1unisa_1_1pic_1_1model_1_1_archivio.html#a24078553076b5f24d1796a1dd796e322',1,'it::unisa::pic::model::Archivio']]],
+  ['gettuttidocenti_18',['getTuttiDocenti',['../classit_1_1unisa_1_1pic_1_1model_1_1_archivio.html#aa0ff73be1bd299b3d5cad8716b80dd4e',1,'it::unisa::pic::model::Archivio']]]
+];
