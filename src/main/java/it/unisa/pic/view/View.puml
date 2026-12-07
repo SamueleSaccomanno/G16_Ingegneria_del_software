@@ -15,33 +15,37 @@ package "it.unisa.pic.view" {
         + mostraConferma(messaggio: String): boolean
     }
 
-    class AulePanel {
+    class DisponibilitaPanel {
         - controller: MainController
-        + AulePanel(controller: MainController)
-        + aggiornaTabella(): void
-    }
-
-    class DocentiPanel {
-        - controller: MainController
-        + DocentiPanel(controller: MainController)
+        - mainFrame: MainFrame
+        + DisponibilitaPanel(controller: MainController)
         + aggiornaTabella(): void
     }
 
     class PrenotazioniPanel {
         - controller: MainController
+        - mainFrame: MainFrame
         + PrenotazioniPanel(controller: MainController)
         + aggiornaTabella(): void
     }
 
-    class DisponibilitaPanel {
+    class DocentiPanel {
         - controller: MainController
-        + DisponibilitaPanel(controller: MainController)
+        - mainFrame: MainFrame
+        + DocentiPanel(controller: MainController)
         + aggiornaTabella(): void
     }
 
-    MainFrame "1" o-- "1" AulePanel
-    MainFrame "1" o-- "1" DocentiPanel
-    MainFrame "1" o-- "1" PrenotazioniPanel
+    class AulePanel {
+        - controller: MainController
+        - mainFrame: MainFrame
+        + AulePanel(controller: MainController)
+        + aggiornaTabella(): void
+    }
+
     MainFrame "1" o-- "1" DisponibilitaPanel
+    MainFrame "1" o-- "1" PrenotazioniPanel
+    MainFrame "1" o-- "1" DocentiPanel
+    MainFrame "1" o-- "1" AulePanel
 }
 @enduml
