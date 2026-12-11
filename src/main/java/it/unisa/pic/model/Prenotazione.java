@@ -67,7 +67,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
             throw new IllegalArgumentException("L'ora di fine deve essere strettamente successiva all'ora di inizio.");
         }
 
-        this.id = id.trim();    
+        this.id = id.trim();
         this.aula = aula;
         this.docente = docente;
         this.tipo = tipo;
@@ -77,11 +77,10 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
         this.oraFine = oraFine;
         this.serieId = (serieId == null || serieId.trim().isEmpty()) ? null : serieId.trim();
     }
-
     
     // A differenza di Docente, Prenotazione ha campi final e solo getter perché è immutabile:
     // nel sistema le prenotazioni vengono visualizzate o eliminate, non modificate direttamente.
-    
+
     /** @return Identificativo univoco della singola occorrenza. */
     public String getId() {
         return id;
@@ -142,7 +141,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @param fine Ora di fine da confrontare.
      * @return true se esiste sovrapposizione temporale, false altrimenti.
      */
-    
+
     //I1=inizio1 F1=fine1
     //I2=inizio2 F2=fine2
 

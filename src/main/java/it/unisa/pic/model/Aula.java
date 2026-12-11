@@ -1,11 +1,18 @@
 package it.unisa.pic.model;
 
+import java.io.Serializable;
+import java.util.Objects;
+
 /**
- * @brief Rappresenta un'aula universitaria del dipartimento.
- * 
- * Il codice identificativo è univoco e immutabile dopo la creazione.
+ * @brief Modella un'aula del dipartimento universitario.
+ *
+ * Identificata univocamente dal codice (immutabile, confronto case-insensitive).
+ * Espone attributi modificabili (nome, edificio, piano e capienza) con validazione.
  */
-public class Aula {
+public class Aula implements Serializable {
+
+    private static final long serialVersionUID = 1L;   
+    private static final int CAPIENZA_MINIMA = 1;
 
     private final String codice;
     private String nome;
@@ -14,83 +21,113 @@ public class Aula {
     private int capienza;
 
     /**
-     * @brief Costruisce una nuova aula verificando la validità dei dati.
-     * @param codice Codice identificativo univoco (non vuoto).
-     * @param nome Nome dell'aula (non vuoto).
-     * @param edificio Edificio di appartenenza (non vuoto).
-     * @param piano Piano o livello dell'aula.
-     * @param capienza Capienza massima (intero strettamente positivo).
-     * @throws IllegalArgumentException Se uno dei vincoli sui campi non è rispettato.
+     * @brief Costruisce una nuova aula validando tutti i parametri obbligatori.
+     * @param codice Codice identificativo univoco (non nullo e non vuoto).
+     * @param nome Nome dell'aula (non nullo e non vuoto).
+     * @param edificio Edificio in cui si trova l'aula (non nullo e non vuoto).
+     * @param piano Piano dell'aula (può essere stringa identificativa, non nullo).
+     * @param capienza Capienza massima dell'aula (intero strettamente positivo).
+     * @throws IllegalArgumentException se un campo obbligatorio non è valido.
      */
     public Aula(String codice, String nome, String edificio, String piano, int capienza) {
-        this.codice = codice;
-        this.nome = nome;
-        this.edificio = edificio;
-        this.piano = piano;
-        this.capienza = capienza;
+        this.codice = validaTestoObbligatorio(codice, "Codice aula"); //evitare di scrivere codice duplicato per rispettare NF6
+        this.nome = validaTestoObbligatorio(nome, "Nome aula");
+        this.edificio = validaTestoObbligatorio(edificio, "Edificio");
+        this.piano = (piano == null) ? "" : piano.trim();  //il requisito FI1.4 impone il controllo di stringa non vuota solo su codice,nome ed edificio
+        setCapienza(capienza);
     }
 
-    /** @brief Restituisce il codice identificativo univoco dell'aula. @return Codice aula. */
+    private static String validaTestoObbligatorio(String valore, String nomeCampo) {
+        if (valore == null || valore.trim().isEmpty()) { //trim è un metodo delle stringhe che elimina tutti gli spazi vuoti alla fine e all'inizio di un testo
+            throw new IllegalArgumentException(nomeCampo + " non può essere vuoto.");
+        }
+        return valore.trim(); 
+    }
+
+    /** @return Il codice identificativo univoco dell'aula. */
     public String getCodice() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return codice;
     }
 
-    /** @brief Restituisce il nome dell'aula. @return Nome aula. */
+    /** @return Il nome dell'aula. */
     public String getNome() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Aggiorna il nome dell'aula. @param nome Nuovo nome (non vuoto). */
-    public void setNome(String nome) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Restituisce l'edificio dell'aula. @return Edificio. */
-    public String getEdificio() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Aggiorna l'edificio dell'aula. @param edificio Nuovo edificio (non vuoto). */
-    public void setEdificio(String edificio) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Restituisce il piano dell'aula. @return Piano. */
-    public String getPiano() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Aggiorna il piano dell'aula. @param piano Nuovo piano. */
-    public void setPiano(String piano) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Restituisce la capienza dell'aula. @return Numero di posti. */
-    public int getCapienza() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /** @brief Aggiorna la capienza dell'aula. @param capienza Nuova capienza (> 0). */
-    public void setCapienza(int capienza) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-       /**
-     * @brief Confronta due aule in base al codice identificativo univoco.
-     * @param o Oggetto da confrontare.
-     * @return true se gli oggetti rappresentano la stessa aula, false altrimenti.
-     */
-    @Override
-    public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return nome;
     }
 
     /**
-     * @brief Restituisce il codice hash dell'aula basato sul codice identificativo.
-     * @return Valore hash dell'aula.
+     * @brief Aggiorna il nome dell'aula.
+     * @param nome Nuovo nome (non nullo e non vuoto).
+     * @throws IllegalArgumentException se il nome è nullo o vuoto.
      */
+    public void setNome(String nome) {
+        this.nome = validaTestoObbligatorio(nome, "Nome aula");
+    }
+
+    /** @return L'edificio dell'aula. */
+    public String getEdificio() {
+        return edificio;
+    }
+
+    /**
+     * @brief Aggiorna l'edificio dell'aula.
+     * @param edificio Nuovo edificio (non nullo e non vuoto).
+     * @throws IllegalArgumentException se l'edificio è nullo o vuoto.
+     */
+    public void setEdificio(String edificio) {
+        this.edificio = validaTestoObbligatorio(edificio, "Edificio");
+    }
+
+    /** @return Il piano dell'aula. */
+    public String getPiano() {
+        return piano;
+    }
+
+    /**
+     * @brief Aggiorna il piano dell'aula.
+     * @param piano Nuovo piano.
+     */
+    public void setPiano(String piano) {
+        this.piano = (piano == null) ? "" : piano.trim();
+    }
+
+    /** @return La capienza dell'aula. */
+    public int getCapienza() {
+        return capienza;
+    }
+
+    /**
+     * @brief Aggiorna la capienza dell'aula.
+     * @param capienza Nuova capienza (deve essere > 0).
+     * @throws IllegalArgumentException se la capienza è minore o uguale a 0.
+     */
+    public void setCapienza(int capienza) {
+        if (capienza < CAPIENZA_MINIMA) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere un intero positivo (> 0).");
+        }
+        this.capienza = capienza;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Aula)) {
+            return false;
+        }
+        Aula altra = (Aula) o;
+        return codice.toLowerCase().equals(altra.codice.toLowerCase());
+    }
+
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Not supported yet.");
+       int hash = 7;
+       hash = 31 * hash + (codice != null ? codice.toLowerCase().hashCode() : 0);
+       return hash;
+    }
+
+    @Override
+    public String toString() {
+        return codice + " - " + nome + " (" + edificio + ")";
     }
 }
