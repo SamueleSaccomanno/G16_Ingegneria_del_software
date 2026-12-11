@@ -11,12 +11,13 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.UUID;
 
 /**
- * @brief Controller principale dell'architettura MVC.
- * 
- * Coordina le operazioni tra la GUI (view), il modello (Archivio) e la persistenza su file,
- * assicurando il salvataggio automatico dopo ogni modifica (UC16).
+ * @brief Coordinatore MVC dell'applicazione PiC.
+ *
+ * Riceve le richieste dalla vista JavaFX, delega la logica di dominio ad Archivio
+ * e attiva il salvataggio automatico tramite ArchivioPersistence dopo ogni modifica.
  */
 public class MainController {
 
@@ -25,193 +26,208 @@ public class MainController {
     private Path percorsoFile;
 
     /**
-     * @brief Inizializza il controller con modello, gestore persistenza e percorso predefinito.
-     * @param archivio Modello dati iniziale.
-     * @param persistence Strategia di persistenza.
-     * @param percorsoDefault Percorso predefinito del file di archivio.
+     * @brief Inizializza il controller con archivio, gestore di persistenza e percorso file.
+     * @param archivio Istanza iniziale di Archivio (non nulla).
+     * @param persistence Implementazione di ArchivioPersistence (non nulla).
+     * @param percorsoFile Percorso predefinito del file di archivio (non nullo).
+     * @throws IllegalArgumentException se uno dei parametri è nullo.
      */
-    public MainController(Archivio archivio, ArchivioPersistence persistence, Path percorsoDefault) {
+    public MainController(Archivio archivio, ArchivioPersistence persistence, Path percorsoFile) {
+        if (archivio == null || persistence == null || percorsoFile == null) {
+            throw new IllegalArgumentException("Archivio, persistence e percorsoFile sono obbligatori.");
+        }
         this.archivio = archivio;
         this.persistence = persistence;
-        this.percorsoFile = percorsoDefault;
+        this.percorsoFile = percorsoFile;
     }
 
-    /** @brief Carica l'archivio dal file specificato (UC17). @param percorso Percorso file. @throws IOException Errore I/O. */
-    public void caricaArchivio(Path percorso) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+    /** @return Il percorso attuale del file di archivio. */
+    public Path getPercorsoFile() {
+        return percorsoFile;
     }
 
-    /** @brief Salva l'archivio corrente sul percorso attivo (UC16). @throws IOException Errore I/O. */
+    /**
+     * @brief Carica l'archivio dal percorso specificato e aggiorna il percorso corrente.
+     * @param percorso Percorso del file da caricare.
+     * @throws IOException in caso di errore di lettura.
+     * @throws ClassNotFoundException in caso di file corrotto o incompatibile.
+     */
+    public void caricaArchivio(Path percorso) throws IOException, ClassNotFoundException {
+        Archivio caricato = persistence.carica(percorso);
+        this.archivio = caricato;
+        this.percorsoFile = percorso;
+    }
+
+    /**
+     * @brief Salva l'archivio corrente nel percorso configurato.
+     * @throws IOException in caso di errore di scrittura.
+     */
     public void salvaArchivio() throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        persistence.salva(archivio, percorsoFile);
     }
 
-    /** @brief Salva l'archivio in un nuovo percorso scelto dall'utente (IS3). @param percorso Nuovo percorso. @throws IOException Errore I/O. */
+    /**
+     * @brief Salva l'archivio corrente in un nuovo percorso e lo imposta come percorso attivo.
+     * @param percorso Nuovo percorso di salvataggio.
+     * @throws IOException in caso di errore di scrittura.
+     */
     public void salvaArchivioConNome(Path percorso) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        persistence.salva(archivio, percorso);
+        this.percorsoFile = percorso;
     }
 
-        /**
-     * @brief Inserisce una nuova aula e salva l'archivio (UC1).
-     * @param codice Codice identificativo univoco dell'aula.
-     * @param nome Nome dell'aula.
-     * @param edificio Edificio in cui si trova l'aula.
-     * @param piano Piano dell'edificio.
-     * @param capienza Numero massimo di posti disponibili.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+    /* ========================== AULE ========================== */
+
+    /**
+     * @brief Inserisce una nuova aula e salva automaticamente l'archivio.
      */
-    public void inserisciAula(String codice, String nome, String edificio, String piano, int capienza) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void inserisciAula(String codice, String nome, String edificio, String piano, int capienza)
+            throws IOException {
+        Aula nuova = new Aula(codice, nome, edificio, piano, capienza);
+        archivio.aggiungiAula(nuova);
+        salvaArchivio();
     }
 
     /**
-     * @brief Modifica un'aula esistente e salva l'archivio (UC2).
-     * @param codice Codice identificativo univoco dell'aula da modificare.
-     * @param nome Nuovo nome dell'aula.
-     * @param edificio Nuovo edificio dell'aula.
-     * @param piano Nuovo piano dell'edificio.
-     * @param capienza Nuova capienza massima dell'aula.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Modifica un'aula esistente e salva automaticamente l'archivio.
      */
-    public void modificaAula(String codice, String nome, String edificio, String piano, int capienza) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void modificaAula(String codice, String nome, String edificio, String piano, int capienza)
+            throws IOException {
+        archivio.modificaAula(codice, nome, edificio, piano, capienza);
+        salvaArchivio();
     }
 
     /**
-     * @brief Cancella un'aula e le prenotazioni associate, poi salva (UC3).
-     * @param codice Codice identificativo univoco dell'aula da eliminare.
-     * @return Numero di prenotazioni associate eliminate.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Elimina un'aula (e le relative prenotazioni in cascata) e salva automaticamente.
+     * @return Numero di prenotazioni eliminate in cascata.
      */
     public int cancellaAula(String codice) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        int eliminate = archivio.rimuoviAula(codice);
+        salvaArchivio();
+        return eliminate;
     }
 
-    /**
-     * @brief Restituisce le aule filtrate (UC4).
-     * @param query Testo di ricerca per nome o codice dell'aula.
-     * @param capienzaMin Capienza minima richiesta (null se non filtrata).
-     * @return Lista delle aule che soddisfano i criteri di ricerca.
-     */
+    /** @return Numero di prenotazioni associate all'aula indicata. */
+    public int contaPrenotazioniPerAula(String codice) {
+        return archivio.contaPrenotazioniPerAula(codice);
+    }
+    //Usiamo List perché i metodi restituiscono insiemi di elementi già filtrati o ordinati,ad esempio in ordine cronologico o alfabetico,
+    //pronti per essere mostrati in ordine nelle tabelle e nei controlli dell'interfaccia JavaFX.
+    //(implementata in Archivio.java)
+    /** @return Lista completa delle aule registrate. */
+    public List<Aula> getTutteAule() {
+        return archivio.getTutteAule();
+    }
+
+    /** @return Lista delle aule filtrate per nome/codice e/o capienza minima. */
     public List<Aula> cercaAule(String query, Integer capienzaMin) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return archivio.cercaAule(query, capienzaMin);
     }
 
+    /* ========================== DOCENTI ========================== */
+
     /**
-     * @brief Inserisce un nuovo docente e salva l'archivio (UC5).
-     * @param email E-mail istituzionale univoca del docente.
-     * @param nome Nome del docente.
-     * @param cognome Cognome del docente.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Inserisce un nuovo docente e salva automaticamente l'archivio.
      */
     public void inserisciDocente(String email, String nome, String cognome) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        Docente nuovo = new Docente(email, nome, cognome);
+        archivio.aggiungiDocente(nuovo);
+        salvaArchivio();
     }
 
     /**
-     * @brief Modifica un docente esistente e salva l'archivio (UC6).
-     * @param email E-mail istituzionale univoca del docente da modificare.
-     * @param nome Nuovo nome del docente.
-     * @param cognome Nuovo cognome del docente.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Modifica nome e cognome di un docente e salva automaticamente l'archivio.
      */
     public void modificaDocente(String email, String nome, String cognome) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        archivio.modificaDocente(email, nome, cognome);
+        salvaArchivio();
     }
 
     /**
-     * @brief Cancella un docente e le prenotazioni associate, poi salva (UC7).
-     * @param email E-mail istituzionale univoca del docente da eliminare.
-     * @return Numero di prenotazioni associate eliminate.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Elimina un docente (e le relative prenotazioni in cascata) e salva automaticamente.
+     * @return Numero di prenotazioni eliminate in cascata.
      */
     public int cancellaDocente(String email) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        int eliminate = archivio.rimuoviDocente(email);
+        salvaArchivio();
+        return eliminate;
     }
 
-    /**
-     * @brief Restituisce i docenti ordinati e filtrati (UC8).
-     * @param query Testo di ricerca per cognome o e-mail identificativa.
-     * @return Lista ordinata dei docenti corrispondenti al filtro.
-     */
+    /** @return Numero di prenotazioni associate al docente indicato. */
+    public int contaPrenotazioniPerDocente(String email) {
+        return archivio.contaPrenotazioniPerDocente(email);
+    }
+
+    /** @return Lista completa dei docenti ordinati alfabeticamente per cognome e nome. */
+    public List<Docente> getTuttiDocenti() {
+        return archivio.getTuttiDocenti();
+    }
+
+    /** @return Lista dei docenti filtrati per cognome o e-mail. */
     public List<Docente> cercaDocenti(String query) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return archivio.cercaDocenti(query);
     }
 
-    /**
-     * @brief Cerca le aule disponibili nello slot indicato (UC9).
-     * @param data Data per cui verificare la disponibilità.
-     * @param inizio Ora di inizio della fascia oraria.
-     * @param fine Ora di fine della fascia oraria.
-     * @return Lista delle aule libere nell'intervallo richiesto.
-     */
+    /* ========================== DISPONIBILITÀ E PRENOTAZIONI ========================== */
+
+    /** @return Lista delle aule libere nella data e fascia oraria richieste. */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return archivio.cercaAuleDisponibili(data, inizio, fine);
     }
 
     /**
-     * @brief Inserisce una prenotazione singola e salva l'archivio (UC10).
-     * @param aula Aula da prenotare.
-     * @param docente Docente responsabile dell'attività.
-     * @param tipo Tipologia di attività (lezione, esame, seminario, ecc.).
-     * @param denominazione Nome del corso o titolo dell'attività.
-     * @param data Data della prenotazione.
-     * @param inizio Ora di inizio della prenotazione.
-     * @param fine Ora di fine della prenotazione.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Inserisce una prenotazione singola e salva automaticamente l'archivio.
      */
     public void inserisciPrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipo,
-                                             String denominazione, LocalDate data,
+                                             String denom, LocalDate data,
                                              LocalTime inizio, LocalTime fine) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        Prenotazione p = new Prenotazione(
+                UUID.randomUUID().toString(), aula, docente, tipo, denom, data, inizio, fine, null
+        );
+        archivio.aggiungiPrenotazioneSingola(p);
+        salvaArchivio();
     }
 
     /**
-     * @brief Inserisce una prenotazione ricorrente settimanale e salva (UC11).
-     * @param aula Aula da prenotare.
-     * @param docente Docente responsabile dell'attività.
-     * @param tipo Tipologia di attività (lezione, esame, seminario, ecc.).
-     * @param denominazione Nome del corso o titolo dell'attività.
-     * @param dataInizio Data della prima occorrenza.
-     * @param dataFine Data di termine della ricorrenza settimanale.
-     * @param inizio Ora di inizio di ciascuna occorrenza.
-     * @param fine Ora di fine di ciascuna occorrenza.
-     * @return Numero di occorrenze create.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Inserisce atomicamente una prenotazione ricorrente settimanale e salva automaticamente.
+     * @return Numero di occorrenze create e salvate.
      */
     public int inserisciPrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipo,
-                                               String denominazione, LocalDate dataInizio,
-                                               LocalDate dataFine, LocalTime inizio, LocalTime fine) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+                                               String denom, LocalDate dataInizio, LocalDate dataFine,
+                                               LocalTime inizio, LocalTime fine) throws IOException {
+        List<Prenotazione> create = archivio.aggiungiPrenotazioneRicorrente(
+                aula, docente, tipo, denom, dataInizio, dataFine, inizio, fine
+        );
+        salvaArchivio();
+        return create.size();
     }
 
-    /**
-     * @brief Restituisce le prenotazioni ordinate e filtrate per aula/docente (UC13).
-     * @param codiceAula Codice dell'aula su cui filtrare (null se non filtrato).
-     * @param emailDocente E-mail del docente su cui filtrare (null se non filtrato).
-     * @return Lista delle prenotazioni ordinate per data e ora.
-     */
+    /** @return Lista cronologica delle prenotazioni filtrate opzionalmente per aula e/o docente. */
     public List<Prenotazione> getPrenotazioniFiltrate(String codiceAula, String emailDocente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return archivio.getPrenotazioniFiltrate(codiceAula, emailDocente);
     }
 
     /**
-     * @brief Cancella una singola prenotazione e salva l'archivio (UC14).
-     * @param id Identificativo univoco della prenotazione da rimuovere.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Elimina una singola prenotazione e salva automaticamente se rimossa.
+     * @return true se la prenotazione è stata rimossa.
      */
-    public void cancellaPrenotazioneSingola(String id) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public boolean cancellaPrenotazioneSingola(String id) throws IOException {
+        boolean rimossa = archivio.rimuoviPrenotazioneSingola(id);
+        if (rimossa) {
+            salvaArchivio();
+        }
+        return rimossa;
     }
 
     /**
-     * @brief Cancella tutte le occorrenze future di una serie ricorrente e salva (UC15).
-     * @param serieId Identificativo univoco della serie ricorrente.
-     * @param daData Data a partire dalla quale rimuovere le occorrenze.
-     * @return Numero di occorrenze rimosse.
-     * @throws IOException Errore I/O durante il salvataggio dell'archivio.
+     * @brief Elimina tutte le occorrenze future di una serie ricorrente e salva automaticamente.
+     * @return Numero di occorrenze eliminate.
      */
     public int cancellaSerieFutura(String serieId, LocalDate daData) throws IOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        int eliminate = archivio.rimuoviSerieFutura(serieId, daData);
+        if (eliminate > 0) {
+            salvaArchivio();
+        }
+        return eliminate;
     }
 }

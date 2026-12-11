@@ -1,7 +1,7 @@
 package it.unisa.pic.model;
 
 /**
- * @brief Tipologie di attività accademiche prenotabili nel sistema PiC.
+ * @brief Enumerazione delle tipologie di attività prenotabili in un'aula universitaria.
  */
 public enum TipoAttivita {
     LEZIONE,
