@@ -144,8 +144,8 @@ public class Archivio implements Serializable {
      * @throws IllegalArgumentException se capienzaMin è specificata ma <= 0.
      */
     public List<Aula> cercaAule(String query, Integer capienzaMin) {
-        if (capienzaMin != null && capienzaMin <= 0) {
-            throw new IllegalArgumentException("La capienza minima deve essere un intero positivo (> 0).");
+        if (capienzaMin != null && (capienzaMin <= 0 || capienzaMin > 300)){
+            throw new IllegalArgumentException("La capienza minima deve essere compresa tra 1 e 300 posti");
         }
         String q = (query == null) ? "" : query.trim().toLowerCase();
         List<Aula> risultato = new ArrayList<>();
@@ -483,6 +483,12 @@ public class Archivio implements Serializable {
         }
         if (!inizio.isBefore(fine)) {
             throw new IllegalArgumentException("L'ora di fine deve essere strettamente successiva all'ora di inizio.");
+        }
+        LocalTime apertura = LocalTime.of(8, 30);
+        LocalTime chiusura = LocalTime.of(18, 30);
+        if (inizio.isBefore(apertura) || fine.isAfter(chiusura)) {
+            throw new IllegalArgumentException(
+                    "Fascia oraria non valida: l'università è aperta dalle " + apertura + " alle " + chiusura + ".");
         }
     }
 }

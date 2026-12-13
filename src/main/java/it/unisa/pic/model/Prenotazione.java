@@ -18,7 +18,9 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
     private static final long serialVersionUID = 1L;
     private static final DateTimeFormatter DATA_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter ORA_FMT = DateTimeFormatter.ofPattern("HH:mm");
-
+    private static final LocalTime ORA_APERTURA = LocalTime.of(8, 30);
+    private static final LocalTime ORA_CHIUSURA = LocalTime.of(18, 30);
+    
     private final String id;
     private final Aula aula;
     private final Docente docente;
@@ -65,6 +67,11 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
         }
         if (!oraInizio.isBefore(oraFine)) {
             throw new IllegalArgumentException("L'ora di fine deve essere strettamente successiva all'ora di inizio.");
+        }
+        if (oraInizio.isBefore(ORA_APERTURA) || oraFine.isAfter(ORA_CHIUSURA)) {
+            throw new IllegalArgumentException(
+                    "Orario non consentito: le prenotazioni sono ammesse solo tra le "
+                    + ORA_APERTURA + " e le " + ORA_CHIUSURA + ".");
         }
 
         this.id = id.trim();

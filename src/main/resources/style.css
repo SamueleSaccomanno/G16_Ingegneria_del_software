@@ -1,0 +1,263 @@
+/* ==========================================================================
+   PiC — Modern Academic Theme (Smeraldo & Ardesia)
+   ========================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #0F172A;
+}
+
+/* --- BARRA SUPERIORE (GESTIONE ARCHIVIO) --- */
+.top-toolbar {
+    -fx-background-color: #0F172A;
+    -fx-padding: 12 18 12 18;
+    -fx-border-color: #1E293B;
+    -fx-border-width: 0 0 1 0;
+}
+
+.top-toolbar .label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.top-toolbar .button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #F8FAFC;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 13 6 13;
+    -fx-font-weight: bold;
+}
+
+.top-toolbar .button:hover {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+.status-label {
+    -fx-text-fill: #34D399;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(16, 185, 129, 0.14);
+    -fx-border-color: rgba(52, 211, 153, 0.35);
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 5 14 5 14;
+}
+
+/* --- SCHEDE PRINCIPALI (TABPANE A PILLOLA) --- */
+.tab-pane .tab-header-area {
+    -fx-padding: 10 14 0 14;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #E2E8F0;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #0D9488;
+    -fx-border-width: 0 0 3 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #0F766E;
+}
+
+/* Rimuove il tratteggio di focus brutto sulle tab */
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* --- PULSANTI --- */
+/* Primario (Cerca, Applica Filtri, Verifica Disponibilità, Salva/Conferma) */
+.button {
+    -fx-background-color: #0D9488;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0F766E;
+}
+
+.button:pressed {
+    -fx-background-color: #115E59;
+}
+
+.button:disabled {
+    -fx-background-color: #CBD5E1;
+    -fx-text-fill: #64748B;
+    -fx-opacity: 0.75;
+}
+
+/* Pulsante Aggiunta (+ Nuova Aula, + Nuovo Docente, + Nuova Prenotazione) */
+.btn-add {
+    -fx-background-color: #10B981;
+    -fx-text-fill: white;
+}
+.btn-add:hover {
+    -fx-background-color: #059669;
+}
+.btn-add:pressed {
+    -fx-background-color: #047857;
+}
+
+/* Pulsante Eliminazione (Elimina Aula, Elimina Docente, Elimina Occorrenza/Serie) */
+.btn-danger {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
+}
+.btn-danger:hover {
+    -fx-background-color: #DC2626;
+}
+.btn-danger:pressed {
+    -fx-background-color: #B91C1C;
+}
+
+/* Pulsante Secondario / Neutro (Reset, Mostra Tutti, Modifica) */
+.btn-secondary {
+    -fx-background-color: white;
+    -fx-text-fill: #334155;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.btn-secondary:hover {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #94A3B8;
+}
+.btn-secondary:pressed {
+    -fx-background-color: #E2E8F0;
+}
+
+/* --- CAMPI DI INPUT (TEXTFIELD, COMBOBOX, DATEPICKER) --- */
+.text-field, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 5 10 5 10;
+    -fx-text-fill: #0F172A;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #0D9488;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.18), 6, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-padding: 2 6 2 6;
+}
+
+.date-picker > .text-field {
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+/* --- TABELLE (CARD STYLE PULITO) --- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 10, 0, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1E293B;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 2 0 2 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 38;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 12 0 12;
+}
+
+.table-row-cell {
+    -fx-cell-size: 38px;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F0FDFA;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #CCFBF1;
+    -fx-border-color: transparent transparent #99F6E4 #0D9488;
+    -fx-border-width: 0 0 1 4;
+}
+
+.table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 12 0 12;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #115E59;
+    -fx-font-weight: bold;
+}
+
+/* --- DIALOG E LEGENDA --- */
+.dialog-pane {
+    -fx-background-color: #F8FAFC;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-min-width: 85px;
+}
+
+.legend-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11.5px;
+    -fx-font-style: italic;
+    -fx-padding: 6 0 0 0;
+}

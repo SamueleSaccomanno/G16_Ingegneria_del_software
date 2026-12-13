@@ -13,6 +13,7 @@ public class Aula implements Serializable {
 
     private static final long serialVersionUID = 1L;   
     private static final int CAPIENZA_MINIMA = 1;
+    private static final int CAPIENZA_MASSIMA = 300;
 
     private final String codice;
     private String nome;
@@ -33,7 +34,7 @@ public class Aula implements Serializable {
         this.codice = validaTestoObbligatorio(codice, "Codice aula"); //evitare di scrivere codice duplicato per rispettare NF6
         this.nome = validaTestoObbligatorio(nome, "Nome aula");
         this.edificio = validaTestoObbligatorio(edificio, "Edificio");
-        this.piano = (piano == null) ? "" : piano.trim();  //il requisito FI1.4 impone il controllo di stringa non vuota solo su codice,nome ed edificio
+        setPiano(piano);  //il requisito FI1.4 impone il controllo di stringa non vuota solo su codice,nome ed edificio
         setCapienza(capienza);
     }
 
@@ -87,7 +88,17 @@ public class Aula implements Serializable {
      * @param piano Nuovo piano.
      */
     public void setPiano(String piano) {
-        this.piano = (piano == null) ? "" : piano.trim();
+        if (piano == null || piano.trim().isEmpty()) {
+            this.piano = "";
+            return;
+        }
+        String pulito = piano.trim();
+        try {
+            Integer.parseInt(pulito);
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Il piano deve essere un numero intero (es. 0, 1, -1).");
+        }
+        this.piano = pulito;
     }
 
     /** @return La capienza dell'aula. */
@@ -101,11 +112,13 @@ public class Aula implements Serializable {
      * @throws IllegalArgumentException se la capienza è minore o uguale a 0.
      */
     public void setCapienza(int capienza) {
-        if (capienza < CAPIENZA_MINIMA) {
-            throw new IllegalArgumentException("La capienza dell'aula deve essere un intero positivo (> 0).");
-        }
-        this.capienza = capienza;
+    if (capienza < CAPIENZA_MINIMA || capienza > CAPIENZA_MASSIMA) {
+        throw new IllegalArgumentException(
+                "La capienza dell'aula deve essere compresa tra "
+                + CAPIENZA_MINIMA + " e " + CAPIENZA_MASSIMA + " posti.");
     }
+    this.capienza = capienza;
+}
 
     @Override
     public boolean equals(Object o) {
