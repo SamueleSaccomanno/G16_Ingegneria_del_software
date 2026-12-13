@@ -44,4 +44,21 @@ class DocenteTest {
         assertEquals(d1, d2);
         assertEquals(d1.hashCode(), d2.hashCode());
     }
+       
+    @Test
+    void testSetterENull() {
+        Docente d = new Docente("mrossi@unisa.it", "Mario", "Rossi");
+
+        // Modifica valida con trimming
+        d.setNome("  Marco ");
+        d.setCognome(" Bianchi  ");
+        assertEquals("Marco", d.getNome());
+        assertEquals("Bianchi", d.getCognome());
+
+        // Setter non validi e parametri null
+        assertThrows(IllegalArgumentException.class, () -> d.setNome("  "));
+        assertThrows(IllegalArgumentException.class, () -> d.setCognome(null));
+        assertThrows(IllegalArgumentException.class, () -> new Docente(null, "Mario", "Rossi"));
+        assertThrows(IllegalArgumentException.class, () -> new Docente("mrossi@unisa.it", null, "Rossi"));
+    }
 }
